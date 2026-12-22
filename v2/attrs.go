@@ -84,7 +84,9 @@ func WithCtx(ctx context.Context, attrs ...any) context.Context {
 // mergeAttrs returns the attributes from the context merged with the provided
 // attributes.
 func mergeAttrs(ctx context.Context, attrs []any) []any {
-	resp, _ := ctx.Value(attrsKey{}).([]any) // We know the type.
+	parent, _ := ctx.Value(attrsKey{}).([]any) // We know the type.
+	resp := make([]any, 0, len(parent)+len(attrs))
+	resp = append(resp, parent...)
 	resp = append(resp, attrs...)
 
 	return resp
